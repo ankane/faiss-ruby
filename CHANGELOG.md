@@ -1,4 +1,4 @@
-## 0.6.6 (unreleased)
+## 0.6.6 (2026-12-04)
 
 - Updated Faiss to 1.16.1
 - Added `CVar` module
