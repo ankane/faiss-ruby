@@ -20,7 +20,7 @@ class IndexTest < Minitest::Test
     k = 4
     d, i = index.search(xb[0...5, true], k)
     assert_equal [0, 1, 2, 3, 4], i[true, 0].to_a
-    assert_equal [0, 0, 0, 0, 0], d[true, 0].to_a
+    assert_equal true, (d[true, 0] < 1e-5).all?
 
     # d, i = index.search(xq, k)
     # i[0...5, true]
@@ -477,7 +477,7 @@ class IndexTest < Minitest::Test
     error = assert_raises(RuntimeError) do
       index.reconstruct_batch([99])
     end
-    assert_match "Error: 'key < ntotal' failed", error.message
+    assert_match "Error: 'key >= 0 && key < ntotal' failed", error.message
 
     # invalid read for IndexFlatL2 (upstream issue)
     # index.reconstruct_batch([-1])

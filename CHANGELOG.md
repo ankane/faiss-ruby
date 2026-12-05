@@ -1,3 +1,7 @@
+## 0.6.6 (unreleased)
+
+- Updated Faiss to 1.16.1
+
 ## 0.6.5 (2026-11-10)
 
 - Updated Faiss to 1.16.0
