@@ -300,4 +300,46 @@ void init_index(Rice::Module& m) {
         std::ranges::copy(self.id_map, ids.write_ptr());
         return ids;
       });
+
+  Rice::define_module_under(m, "CVar")
+    .define_singleton_function(
+      "distance_compute_blas_threshold",
+      []() {
+        return faiss::distance_compute_blas_threshold;
+      })
+    .define_singleton_function(
+      "distance_compute_blas_threshold=",
+      [](int value) {
+        return faiss::distance_compute_blas_threshold = value;
+      })
+    .define_singleton_function(
+      "distance_compute_blas_query_bs",
+      []() {
+        return faiss::distance_compute_blas_query_bs;
+      })
+    .define_singleton_function(
+      "distance_compute_blas_query_bs=",
+      [](int value) {
+        return faiss::distance_compute_blas_query_bs = value;
+      })
+    .define_singleton_function(
+      "distance_compute_blas_database_bs",
+      []() {
+        return faiss::distance_compute_blas_database_bs;
+      })
+    .define_singleton_function(
+      "distance_compute_blas_database_bs=",
+      [](int value) {
+        return faiss::distance_compute_blas_database_bs = value;
+      })
+    .define_singleton_function(
+      "distance_compute_min_k_reservoir",
+      []() {
+        return faiss::distance_compute_min_k_reservoir;
+      })
+    .define_singleton_function(
+      "distance_compute_min_k_reservoir=",
+      [](int value) {
+        return faiss::distance_compute_min_k_reservoir = value;
+      });
 }

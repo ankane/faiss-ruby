@@ -539,6 +539,38 @@ class IndexTest < Minitest::Test
     assert_match "index out of range", error.message
   end
 
+  def test_distance_compute_blas_threshold
+    assert_equal 128000, Faiss::CVar.distance_compute_blas_threshold
+    Faiss::CVar.distance_compute_blas_threshold = 1
+    assert_equal 1, Faiss::CVar.distance_compute_blas_threshold
+  ensure
+    Faiss::CVar.distance_compute_blas_threshold = 128000
+  end
+
+  def test_distance_compute_blas_query_bs
+    assert_equal 4096, Faiss::CVar.distance_compute_blas_query_bs
+    Faiss::CVar.distance_compute_blas_query_bs = 1
+    assert_equal 1, Faiss::CVar.distance_compute_blas_query_bs
+  ensure
+    Faiss::CVar.distance_compute_blas_query_bs = 4096
+  end
+
+  def test_distance_compute_blas_database_bs
+    assert_equal 1024, Faiss::CVar.distance_compute_blas_database_bs
+    Faiss::CVar.distance_compute_blas_database_bs = 1
+    assert_equal 1, Faiss::CVar.distance_compute_blas_database_bs
+  ensure
+    Faiss::CVar.distance_compute_blas_database_bs = 1024
+  end
+
+  def test_distance_compute_min_k_reservoir
+    assert_equal 100, Faiss::CVar.distance_compute_min_k_reservoir
+    Faiss::CVar.distance_compute_min_k_reservoir = 1
+    assert_equal 1, Faiss::CVar.distance_compute_min_k_reservoir
+  ensure
+    Faiss::CVar.distance_compute_min_k_reservoir = 100
+  end
+
   private
 
   def max_float # single-precision
