@@ -13,8 +13,6 @@ jobs:
             os: ubuntu-22.04-arm
           - ruby: 3.3
             os: macos-latest
-          - ruby: 3.3
-            os: macos-15-intel
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
